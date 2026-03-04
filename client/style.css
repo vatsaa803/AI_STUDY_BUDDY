@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Study Group Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --green: #2ecc71;
+      --dark: #1a1a1a;
+      --light: #f5f5f5;
+      --gray: #e0e0e0;
+      --accent: #3498db;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background: var(--light);
+    }
+
+    /* Sidebar */
+    aside {
+      width: 260px;
+      background: var(--dark);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem;
+    }
+
+    aside h1 {
+      font-size: 1.4rem;
+      color: var(--green);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    nav button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1rem;
+      padding: 0.8rem 0;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+
+    nav button:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    aside footer {
+      font-size: 0.8rem;
+      text-align: center;
+      opacity: 0.7;
+    }
+
+    /* Main content */
+    main {
+      flex: 1;
+      padding: 2rem;
+      overflow-y: auto;
+    }
+
+    h2 {
+      color: var(--dark);
+      margin-bottom: 0.8rem;
+    }
+
+    section {
+      background: white;
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      margin-bottom: 1.5rem;
+    }
+
+    input, button, select {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      border: 1px solid var(--gray);
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: var(--green);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #27ae60;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 5px 0;
+      border-bottom: 1px solid var(--gray);
+    }
+
+    #chat {
+      height: 200px;
+      overflow-y: auto;
+      background: #f9f9f9;
+      border: 1px solid var(--gray);
+      border-radius: 5px;
+      padding: 0.8rem;
+    }
+
+    #kb-box {
+      font-style: italic;
+      color: #555;
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    #kb-box.show {
+      opacity: 1;
+    }
+
+    #timer-display {
+      font-size: 1.4rem;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    #materials-list a {
+      display: block;
+      color: var(--accent);
+      text-decoration: none;
+      margin-top: 4px;
+    }
+
+    #materials-list a:hover {
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div>
+      <h1>🎓 Study Dashboard</h1>
+      <nav>
+        <button onclick="showSection('auth-section')">🔐 Auth</button>
+        <button onclick="showSection('chat-section')">💬 Chat</button>
+        <button onclick="showSection('tasks-section')">📋 Tasks</button>
+        <button onclick="showSection('timer-section')">⏱ Focus Timer</button>
+        <button onclick="showSection('quiz-section')">🧩 Quiz</button>
+        <button onclick="showSection('materials-section')">📁 Study Materials</button>
+        <button onclick="showSection('knowledge-section')">🧠 Knowledge Bite</button>
+      </nav>
+    </div>
+    <footer>© 2025 Virtual Group Study</footer>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- AUTH -->
+    <section id="auth-section">
+      <h2>Sign In / Register</h2>
+      <input id="auth-username" placeholder="Username" />
+      <input id="auth-password" type="password" placeholder="Password" />
+      <button id="btn-register">Register</button>
+      <button id="btn-login">Login</button>
+      <p id="auth-msg"></p>
+      <p>Welcome, <span id="me-username"></span></p>
+      <button id="btn-logout" class="hidden">Logout</button>
+      <input id="room" placeholder="Enter room name" />
+      <button id="join-btn">Join Room</button>
+      <button id="leave-btn">Leave Room</button>
+      <ul id="users-list"></ul>
+    </section>
+
+    <!-- CHAT -->
+    <section id="chat-section" class="hidden">
+      <h2>Chat Room</h2>
+      <div id="chat"></div>
+      <input id="chat-input" placeholder="Type message or /ai prompt..." />
+      <button id="send-chat">Send</button>
+    </section>
+
+    <!-- TASKS -->
+    <section id="tasks-section" class="hidden">
+      <h2>Tasks</h2>
+      <input id="task-input" placeholder="Add a task..." />
+      <button id="add-task">Add</button>
+      <ul id="tasks-list"></ul>
+    </section>
+
+    <!-- TIMER -->
+    <section id="timer-section" class="hidden">
+      <h2>Pomodoro Timer</h2>
+      <select id="timer-length">
+        <option value="1500">25 minutes</option>
+        <option value="600">10 minutes</option>
+        <option value="300">5 minutes</option>
+      </select>
+      <button id="start-timer">Start</button>
+      <button id="stop-timer">Stop</button>
+      <div id="timer-display">No active session</div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz-section" class="hidden">
+      <h2>Quiz Game</h2>
+      <button id="start-quiz">Start Quiz</button>
+      <div id="quiz-question"></div>
+      <div id="quiz-options"></div>
+      <div id="quiz-feedback"></div>
+      <ul id="scores-list"></ul>
+    </section>
+
+    <!-- STUDY MATERIALS -->
+    <section id="materials-section" class="hidden">
+      <h2>Upload Study Materials</h2>
+      <form id="upload-form" enctype="multipart/form-data">
+        <input type="file" id="file-input" name="file" />
+        <button type="submit">Upload</button>
+      </form>
+      <h3>Available Materials</h3>
+      <div id="materials-list"></div>
+    </section>
+
+    <!-- KNOWLEDGE BITE -->
+    <section id="knowledge-section" class="hidden">
+      <h2>Knowledge Bite</h2>
+      <button id="kb-btn">Show Knowledge Bite</button>
+      <div id="kb-box"></div>
+    </section>
+
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./app.js"></script>
+  <script>
+    function showSection(id) {
+      document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+      document.getElementById(id).classList.remove("hidden");
+    }
+
+    // Material upload logic
+    const uploadForm = document.getElementById("upload-form");
+    const fileInput = document.getElementById("file-input");
+    const materialsList = document.getElementById("materials-list");
+
+    if (uploadForm) {
+      uploadForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const file = fileInput.files[0];
+        if (!file) return alert("Please choose a file.");
+        const formData = new FormData();
+        formData.append("file", file);
+        const res = await fetch("/api/upload", { method: "POST", body: formData });
+        const j = await res.json();
+        alert(j.message);
+        loadMaterials();
+      });
+    }
+
+    async function loadMaterials() {
+      const res = await fetch("/api/uploads");
+      const files = await res.json();
+      materialsList.innerHTML = files.map(f => `<a href="${f.url}" target="_blank">${f.name}</a>`).join("");
+    }
+
+    loadMaterials();
+  </script>
+</body>
+</html>

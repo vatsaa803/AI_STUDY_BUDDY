@@ -7,28 +7,32 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary: #00bfa5;
-      --primary-dark: #004d40;
-      --secondary: #0d1b2a;
-      --light-bg: #eef2f3;
-      --card-bg: rgba(255, 255, 255, 0.75);
-      --text-dark: #1a1a1a;
-      --text-light: #f0f0f0;
-      --accent: #26a69a;
-      --border: #dcdde1;
-      --sidebar-bg: linear-gradient(180deg, var(--secondary) 0%, var(--primary-dark) 100%);
-      --glass: rgba(255, 255, 255, 0.25);
-      --blur: blur(10px);
+      --primary: #4f46e5;
+      --primary-2: #4338ca;
+      --accent: #06b6d4;
+      --bg: #eef2ff;
+      --panel: #ffffff;
+      --panel-2: #f8faff;
+      --sidebar-start: #1e1b4b;
+      --sidebar-end: #0f172a;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #dbe4ff;
+      --ring: rgba(79, 70, 229, 0.25);
+      --shadow: 0 16px 30px rgba(15, 23, 42, 0.08);
     }
 
     body.dark {
-      --light-bg: #121212;
-      --card-bg: rgba(30, 30, 30, 0.75);
-      --text-dark: #f0f0f0;
-      --text-light: #ffffff;
-      --border: #333;
-      --accent: #80cbc4;
-      --sidebar-bg: linear-gradient(180deg, #000000 0%, #1b1b1b 100%);
+      --bg: #020617;
+      --panel: #0f172a;
+      --panel-2: #111827;
+      --text: #e2e8f0;
+      --muted: #9fb2d0;
+      --border: #243045;
+      --sidebar-start: #020617;
+      --sidebar-end: #111827;
+      --shadow: 0 18px 34px rgba(2, 6, 23, 0.45);
+      --ring: rgba(99, 102, 241, 0.35);
     }
 
     * {
@@ -36,185 +40,210 @@
       padding: 0;
       box-sizing: border-box;
       font-family: "Inter", sans-serif;
-      transition: all 0.3s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
     body {
       display: flex;
       min-height: 100vh;
-      background: var(--light-bg);
-      color: var(--text-dark);
+      background:
+        radial-gradient(900px 500px at 110% -20%, rgba(99, 102, 241, 0.18), transparent 60%),
+        radial-gradient(700px 500px at -10% 20%, rgba(6, 182, 212, 0.16), transparent 60%),
+        var(--bg);
+      color: var(--text);
       overflow-x: hidden;
     }
 
-    /* Sidebar */
     aside {
-      width: 250px;
-      background: var(--sidebar-bg);
-      color: var(--text-light);
+      width: 268px;
+      background: linear-gradient(180deg, var(--sidebar-start), var(--sidebar-end));
+      color: #e2e8f0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 1.8rem 1.5rem;
-      box-shadow: 2px 0 15px rgba(0, 0, 0, 0.3);
+      padding: 1.2rem 1rem;
+      box-shadow: 12px 0 30px rgba(2, 6, 23, 0.36);
       position: fixed;
-      height: 100vh;
+      inset: 0 auto 0 0;
+      z-index: 20;
     }
 
     aside h1 {
-      font-size: 1.6rem;
-      color: var(--accent);
+      font-size: 1.55rem;
+      line-height: 1.2;
+      color: #a5b4fc;
+      margin-bottom: 1rem;
       text-align: center;
-      margin-bottom: 2rem;
-      letter-spacing: 1px;
+      letter-spacing: 0.3px;
+    }
+
+    nav {
+      display: grid;
+      gap: 8px;
+      max-height: calc(100vh - 170px);
+      overflow-y: auto;
+      padding-right: 4px;
     }
 
     nav button {
-      background: none;
-      border: none;
-      color: var(--text-light);
-      font-size: 1rem;
-      padding: 0.8rem 0.5rem;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      padding: 0.78rem 0.85rem;
       text-align: left;
       cursor: pointer;
-      width: 100%;
-      transition: all 0.3s ease;
-      border-left: 3px solid transparent;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       gap: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
     nav button:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-left: 3px solid var(--accent);
-      color: #ffffff;
-      transform: translateX(5px);
+      border-color: rgba(165, 180, 252, 0.7);
+      transform: translateX(1px);
+      background: rgba(30, 41, 59, 0.8);
     }
 
     aside footer {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-align: center;
-      opacity: 0.6;
-      margin-top: 1rem;
+      opacity: 0.75;
+      margin-top: 0.75rem;
+      color: #cbd5e1;
     }
 
-    /* Theme Toggle */
     .theme-toggle {
-      background: var(--accent);
-      color: white;
+      background: linear-gradient(90deg, #6366f1, #4f46e5);
+      color: #fff;
       border: none;
-      border-radius: 10px;
-      padding: 10px;
+      border-radius: 12px;
+      padding: 0.72rem;
       width: 100%;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
       cursor: pointer;
-      font-weight: 600;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      font-weight: 700;
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.32);
     }
 
-    .theme-toggle:hover {
-      background: var(--primary);
-    }
-
-    /* Main Content */
     main {
-      margin-left: 260px;
+      margin-left: 282px;
       flex: 1;
-      padding: 2rem;
-      background: var(--light-bg);
-      backdrop-filter: var(--blur);
+      padding: 1.35rem;
       overflow-y: auto;
     }
 
-    h2 {
-      color: var(--primary-dark);
+    .app-banner {
+      background: linear-gradient(120deg, #312e81 0%, #4f46e5 46%, #0e7490 100%);
+      border-radius: 20px;
+      padding: 1.4rem;
+      color: #eef2ff;
       margin-bottom: 1rem;
-      border-left: 5px solid var(--accent);
+      box-shadow: 0 20px 30px rgba(30, 27, 75, 0.35);
+    }
+
+    .app-banner h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .banner-pills {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .banner-pills span {
+      border: 1px solid rgba(224, 231, 255, 0.3);
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+      background: rgba(30, 41, 59, 0.28);
+    }
+
+    h2 {
+      color: var(--text);
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--accent);
       padding-left: 10px;
+      letter-spacing: 0.2px;
+      font-size: 1.7rem;
+      font-weight: 700;
     }
 
     section {
-      background: var(--card-bg);
-      border-radius: 14px;
-      padding: 1.5rem;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-      margin-bottom: 1.5rem;
-      backdrop-filter: var(--blur);
-      animation: fadeIn 0.5s ease-in-out;
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+      animation: fadeIn 0.3s ease-in-out;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(15px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     input, button, select, textarea {
       width: 100%;
-      padding: 10px;
-      margin: 8px 0;
+      padding: 0.68rem 0.82rem;
+      margin: 6px 0;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 1rem;
-      background: rgba(255, 255, 255, 0.8);
-      color: var(--text-dark);
+      border-radius: 11px;
+      font-size: 0.96rem;
+      background: var(--panel);
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--ring);
     }
 
     button {
-      background: var(--primary);
-      color: white;
-      font-weight: 600;
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
+      color: #fff;
+      font-weight: 700;
       border: none;
       cursor: pointer;
-      transition: all 0.3s;
-      border-radius: 8px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
-    }
-
-    button:hover {
-      background: var(--accent);
-      transform: scale(1.03);
+      box-shadow: 0 8px 16px rgba(79, 70, 229, 0.24);
     }
 
     #chat {
-      height: 230px;
+      height: 260px;
       overflow-y: auto;
-      background: rgba(240, 240, 240, 0.8);
-      border-radius: 8px;
+      background: var(--panel);
+      border-radius: 10px;
+      border: 1px solid var(--border);
       padding: 1rem;
     }
 
-    ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    li {
-      padding: 8px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    ul { list-style: none; padding: 0; }
+    li { padding: 8px 0; border-bottom: 1px dashed var(--border); }
 
     #kb-box {
       font-style: italic;
-      color: var(--primary-dark);
+      color: var(--muted);
       margin-top: 12px;
       opacity: 0;
-      transition: opacity 0.5s;
+      transition: opacity 0.4s;
     }
 
-    #kb-box.show {
-      opacity: 1;
-    }
+    #kb-box.show { opacity: 1; }
 
     #timer-display {
-      font-size: 1.8rem;
+      font-size: 2rem;
       text-align: center;
       color: var(--accent);
-      margin-top: 10px;
+      margin-top: 12px;
       font-weight: 700;
     }
 
-    /* Tabs */
     #materials-tabs {
       display: flex;
       gap: 10px;
@@ -224,37 +253,161 @@
     .tab {
       flex: 1;
       padding: 10px;
-      border: none;
-      border-radius: 6px;
-      background: rgba(200, 200, 200, 0.4);
+      border-radius: 10px;
+      background: #e6ebff;
+      color: #1e293b;
       cursor: pointer;
-      font-weight: 600;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      box-shadow: none;
     }
 
     .tab.active {
-      background: var(--primary);
+      background: linear-gradient(90deg, var(--primary), var(--primary-2));
       color: white;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
     }
 
     #materials-list a {
       display: block;
-      color: var(--accent);
+      color: var(--primary);
       text-decoration: none;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    #materials-list a:hover { text-decoration: underline; }
+    .hidden { display: none; }
+
+    #whiteboard-canvas {
+      width: 100%;
+      max-width: 900px;
+      height: 480px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .wb-controls {
+      display: grid;
+      grid-template-columns: 1fr 120px 160px;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .wb-controls input,
+    .wb-controls button { margin: 0; }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .profile-grid .full { grid-column: 1 / -1; }
+
+    #profile-preview {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: #fff;
       margin-top: 6px;
     }
 
-    #materials-list a:hover {
-      text-decoration: underline;
-      color: var(--primary);
+    .screen-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
 
-    .hidden { display: none; }
+    #screen-share-video {
+      width: 100%;
+      max-width: 960px;
+      min-height: 420px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #000;
+    }
 
-    @media (max-width: 768px) {
-      aside { position: relative; width: 100%; height: auto; flex-direction: row; overflow-x: auto; }
+    #shared-notes-editor {
+      width: 100%;
+      min-height: 360px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+
+    .intel-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    #intel-results {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      min-height: 120px;
+      white-space: pre-wrap;
+      color: var(--text);
+    }
+
+    .yt-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    #youtube-ai-output {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--panel);
+      max-height: 420px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .yt-subtle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 980px) {
+      aside {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+
+      nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-height: none;
+      }
+
+      nav button {
+        font-size: 0.88rem;
+        text-align: center;
+        justify-content: center;
+      }
+
       main { margin-left: 0; padding: 1rem; }
-      nav button { font-size: 0.9rem; padding: 0.5rem; }
+      .profile-grid, .intel-grid, .wb-controls, .yt-actions { grid-template-columns: 1fr; }
+      #screen-share-video { min-height: 280px; }
+      h2 { font-size: 1.35rem; }
     }
   </style>
 </head>
@@ -273,6 +426,12 @@
         <button onclick="showSection('quiz-section')">🧩 Quiz</button>
         <button onclick="showSection('materials-section')">📁 Study Materials</button>
         <button onclick="showSection('knowledge-section')">🧠 Knowledge Bite</button>
+        <button onclick="showSection('whiteboard-section')">🖍️ Whiteboard</button>
+        <button onclick="showSection('profile-section')">👤 Personal Info</button>
+        <button onclick="showSection('screen-section')">🖥️ Screen Share</button>
+        <button onclick="showSection('shared-notes-section')">📝 Shared Notes</button>
+        <button onclick="showSection('ai-intel-section')">🚀 AI Intelligence</button>
+        <button onclick="showSection('youtube-ai-section')">🎥 YouTube AI</button>
       </nav>
     </div>
     <footer>© 2025 Study Group App</footer>
@@ -280,6 +439,17 @@
 
   <!-- Main Dashboard -->
   <main>
+    <div class="app-banner">
+      <h3>StudyOS · App-like Workspace</h3>
+      <p>Everything for focused group study in one connected interface.</p>
+      <div class="banner-pills">
+        <span>Live Collaboration</span>
+        <span>AI Recommendations</span>
+        <span>Shared Notes + Whiteboard</span>
+        <span>Screen Share Sessions</span>
+      </div>
+    </div>
+
     <!-- AUTH -->
     <section id="auth-section">
       <h2>Sign In / Register</h2>
@@ -369,6 +539,85 @@
       <h2>Knowledge Bite</h2>
       <button id="kb-btn">Show Knowledge Bite</button>
       <div id="kb-box"></div>
+    </section>
+
+    <!-- WHITEBOARD -->
+    <section id="whiteboard-section" class="hidden">
+      <h2>Collaborative Whiteboard</h2>
+      <div class="wb-controls">
+        <input id="wb-color" type="color" value="#1f2937" />
+        <input id="wb-size" type="range" min="1" max="14" value="3" />
+        <button id="wb-clear">Clear Board</button>
+      </div>
+      <canvas id="whiteboard-canvas" width="900" height="480"></canvas>
+      <p>Draw algorithms, circuits, math, and flowcharts together in your room.</p>
+    </section>
+
+    <!-- PERSONAL INFO -->
+    <section id="profile-section" class="hidden">
+      <h2>Personal Information</h2>
+      <div class="profile-grid">
+        <input id="profile-fullname" placeholder="Full Name" />
+        <input id="profile-mobile" placeholder="Mobile Number" />
+        <input id="profile-location" placeholder="Location" />
+        <input id="profile-pic" placeholder="Profile Picture URL" />
+        <textarea id="profile-bio" class="full" rows="4" placeholder="Short bio / study goals"></textarea>
+      </div>
+      <img id="profile-preview" alt="Profile preview" />
+      <button id="save-profile">Save Profile</button>
+      <p id="profile-msg"></p>
+    </section>
+
+    <!-- SCREEN SHARE -->
+    <section id="screen-section" class="hidden">
+      <h2>Screen Sharing for Study Sessions</h2>
+      <div class="screen-controls">
+        <button id="start-screen-share">Start Sharing</button>
+        <button id="stop-screen-share">Stop Sharing</button>
+      </div>
+      <video id="screen-share-video" autoplay playsinline controls></video>
+      <p id="screen-share-status">Join a room and click Start Sharing to present coding, diagrams, or slides.</p>
+    </section>
+
+    <!-- SHARED NOTES -->
+    <section id="shared-notes-section" class="hidden">
+      <h2>Shared Study Notes Editor</h2>
+      <textarea id="shared-notes-editor" placeholder="Write collaborative notes here..."></textarea>
+      <p id="shared-notes-status">Join a room to collaboratively edit notes in real time.</p>
+    </section>
+
+
+    <!-- YOUTUBE LECTURE AI -->
+    <section id="youtube-ai-section" class="hidden">
+      <h2>YouTube Lecture → AI Study Pack</h2>
+      <input id="yt-lecture-url" placeholder="Paste YouTube lecture URL (with captions)" />
+      <textarea id="yt-lecture-transcript" rows="6" placeholder="Optional: paste transcript manually if captions are unavailable"></textarea>
+      <div class="yt-actions">
+        <button id="analyze-yt-lecture">Generate Full Study Pack</button>
+        <button id="copy-yt-pack">Copy Output</button>
+      </div>
+      <p class="yt-subtle">AI will generate: summary, notes, flashcards, quizzes, and a mind map.</p>
+      <div id="youtube-ai-output">Paste a lecture URL and click Generate Full Study Pack.</div>
+    </section>
+
+    <!-- AI INTELLIGENCE -->
+    <section id="ai-intel-section" class="hidden">
+      <h2>AI Learning Memory & Recommendations</h2>
+      <div class="intel-grid">
+        <select id="learning-style-select">
+          <option value="balanced">Balanced</option>
+          <option value="visual">Visual</option>
+          <option value="textual">Textual</option>
+          <option value="practical">Practical</option>
+        </select>
+        <button id="save-learning-style">Save Learning Style</button>
+        <button id="load-memory">Load My Learning Memory</button>
+        <button id="load-recommendation">Get Study Recommendation</button>
+        <button id="load-group-insight">Generate Group Insight</button>
+        <input id="knowledge-search-input" placeholder="Search knowledge base (e.g. recursion)" />
+      </div>
+      <button id="search-knowledge">Search Knowledge Base</button>
+      <div id="intel-results">Use these tools to view adaptive insights.</div>
     </section>
   </main>
 
